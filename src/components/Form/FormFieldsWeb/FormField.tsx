@@ -189,9 +189,9 @@ const FormField = React.memo<FormFieldProps>(({ field, index, control, errors, s
   if (field.type === "label") {
     const labelKey = ("name" in field && field.name) || `label-${index}`
     return (
-      <div key={labelKey} className="pt-2 pb-1">
-        <Separator className="mb-3" />
-        <p className={`text-base ${"className" in field && field.className ? field.className : "font-semibold text-foreground"}`}>
+      <div key={labelKey} className="pt-4 pb-1">
+        <Separator className="mb-3 bg-typography-200" />
+        <p className={`text-base ${"className" in field && field.className ? field.className : "font-semibold text-typography-600"}`}>
           {field.label}
         </p>
       </div>
@@ -237,7 +237,7 @@ const FormField = React.memo<FormFieldProps>(({ field, index, control, errors, s
           onClick={"onPress" in field ? field.onPress : undefined}
           disabled={"disabled" in field ? field.disabled : false}
           className="w-full"
-          variant={"disabled" in field && field.disabled ? "secondary" : "default"}
+          variant={"disabled" in field && field.disabled ? "ghost" : "default"}
         >
           {field.label}
         </Button>
@@ -256,9 +256,9 @@ const FormField = React.memo<FormFieldProps>(({ field, index, control, errors, s
 
   return (
     <div className="space-y-2" data-field={name}>
-      <Label htmlFor={fieldId} className="text-sm font-semibold text-foreground">
+      <Label htmlFor={fieldId} className="text-sm font-semibold text-typography-600">
         {label}
-        {required && <span className="text-destructive"> *</span>}
+        {required && <span className="text-primary-500"> *</span>}
       </Label>
 
       <Controller
@@ -382,7 +382,7 @@ const FormField = React.memo<FormFieldProps>(({ field, index, control, errors, s
 
             default:
               return (
-                <p className="text-sm text-destructive">
+                <p className="text-sm text-primary-700">
                   Tipo de campo desconhecido: {(field as { type: string }).type}
                 </p>
               )

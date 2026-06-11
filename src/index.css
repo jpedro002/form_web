@@ -8,6 +8,81 @@
 @theme inline {
     --font-heading: var(--font-sans);
     --font-sans: 'Inter Variable', sans-serif;
+
+    /* ─── PRIMARY (Ação Principal — Laranja Quente) ─────────────── */
+    --color-primary-50: #FFF2ED;
+    --color-primary-100: #FFDFD1;
+    --color-primary-200: #FFC2AB;
+    --color-primary-300: #FFA382;
+    --color-primary-400: #FF8157;
+    --color-primary-500: #F15A22;
+    --color-primary-600: #D94411;
+    --color-primary-700: #B33209;
+    --color-primary-800: #8C2304;
+    --color-primary-900: #691802;
+
+    /* ─── SECONDARY (Sucesso & Status — Teal) ──────────────────── */
+    --color-secondary-50: #E6F5F3;
+    --color-secondary-100: #C0EBE7;
+    --color-secondary-200: #95DBD4;
+    --color-secondary-300: #69CCC0;
+    --color-secondary-400: #3DBDAA;
+    --color-secondary-500: #009889;
+    --color-secondary-600: #008275;
+    --color-secondary-700: #006B60;
+    --color-secondary-800: #00544B;
+    --color-secondary-900: #003D36;
+
+    /* ─── DETAIL (Info & Sistema — Azul Claro) ─────────────────── */
+    --color-detail-50: #E6F6FB;
+    --color-detail-100: #C0E9F8;
+    --color-detail-200: #96DAF4;
+    --color-detail-300: #6BCBF0;
+    --color-detail-400: #3DBCEC;
+    --color-detail-500: #00A0DC;
+    --color-detail-600: #0087BA;
+    --color-detail-700: #006E99;
+    --color-detail-800: #005678;
+    --color-detail-900: #003E57;
+
+    /* ─── BACKGROUND (Arquitetura de Camadas) ──────────────────── */
+    --color-background-page: #FFE6CB;
+    --color-background-surface: #FFF8F3;
+    --color-background-card: #FFFFFF;
+    --color-background-highlight: #FDE4CC;
+
+    /* ─── TYPOGRAPHY (Cinza Azulado) ───────────────────────────── */
+    --color-typography-50: #F2F6F7;
+    --color-typography-100: #DEE4E6;
+    --color-typography-200: #C1CED1;
+    --color-typography-300: #9EAFB5;
+    --color-typography-400: #7A9299;
+    --color-typography-500: #5C767F;
+    --color-typography-600: #325565;
+    --color-typography-700: #2A4652;
+    --color-typography-800: #414042;
+    --color-typography-900: #1A1A1A;
+
+    /* ─── Shadcn Variable Mapping ──────────────────────────────── */
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-destructive: var(--destructive);
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+
     --color-sidebar-ring: var(--sidebar-ring);
     --color-sidebar-border: var(--sidebar-border);
     --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -16,29 +91,13 @@
     --color-sidebar-primary: var(--sidebar-primary);
     --color-sidebar-foreground: var(--sidebar-foreground);
     --color-sidebar: var(--sidebar);
+
     --color-chart-5: var(--chart-5);
     --color-chart-4: var(--chart-4);
     --color-chart-3: var(--chart-3);
     --color-chart-2: var(--chart-2);
     --color-chart-1: var(--chart-1);
-    --color-ring: var(--ring);
-    --color-input: var(--input);
-    --color-border: var(--border);
-    --color-destructive: var(--destructive);
-    --color-accent-foreground: var(--accent-foreground);
-    --color-accent: var(--accent);
-    --color-muted-foreground: var(--muted-foreground);
-    --color-muted: var(--muted);
-    --color-secondary-foreground: var(--secondary-foreground);
-    --color-secondary: var(--secondary);
-    --color-primary-foreground: var(--primary-foreground);
-    --color-primary: var(--primary);
-    --color-popover-foreground: var(--popover-foreground);
-    --color-popover: var(--popover);
-    --color-card-foreground: var(--card-foreground);
-    --color-card: var(--card);
-    --color-foreground: var(--foreground);
-    --color-background: var(--background);
+
     --radius-sm: calc(var(--radius) * 0.6);
     --radius-md: calc(var(--radius) * 0.8);
     --radius-lg: var(--radius);
@@ -49,72 +108,39 @@
 }
 
 :root {
-    --background: oklch(1 0 0);
-    --foreground: oklch(0.148 0.004 228.8);
-    --card: oklch(1 0 0);
-    --card-foreground: oklch(0.148 0.004 228.8);
-    --popover: oklch(1 0 0);
-    --popover-foreground: oklch(0.148 0.004 228.8);
-    --primary: oklch(0.511 0.096 186.391);
-    --primary-foreground: oklch(0.984 0.014 180.72);
-    --secondary: oklch(0.967 0.001 286.375);
-    --secondary-foreground: oklch(0.21 0.006 285.885);
-    --muted: oklch(0.963 0.002 197.1);
-    --muted-foreground: oklch(0.56 0.021 213.5);
-    --accent: oklch(0.963 0.002 197.1);
-    --accent-foreground: oklch(0.218 0.008 223.9);
-    --destructive: oklch(0.577 0.245 27.325);
-    --border: oklch(0.925 0.005 214.3);
-    --input: oklch(0.925 0.005 214.3);
-    --ring: oklch(0.723 0.014 214.4);
-    --chart-1: oklch(0.809 0.105 251.813);
-    --chart-2: oklch(0.623 0.214 259.815);
-    --chart-3: oklch(0.546 0.245 262.881);
-    --chart-4: oklch(0.488 0.243 264.376);
-    --chart-5: oklch(0.424 0.199 265.638);
+    /* ─── Warm & Clean Light Theme ─────────────────────────────── */
+    --background: #FFF8F3;
+    --foreground: #414042;
+    --card: #FFFFFF;
+    --card-foreground: #414042;
+    --popover: #FFFFFF;
+    --popover-foreground: #414042;
+    --primary: #F15A22;
+    --primary-foreground: #FFFFFF;
+    --secondary: #009889;
+    --secondary-foreground: #FFFFFF;
+    --muted: #FDE4CC;
+    --muted-foreground: #7A9299;
+    --accent: #FFF2ED;
+    --accent-foreground: #325565;
+    --destructive: #D94411;
+    --border: #DEE4E6;
+    --input: #DEE4E6;
+    --ring: #FFA382;
+    --chart-1: #F15A22;
+    --chart-2: #009889;
+    --chart-3: #00A0DC;
+    --chart-4: #FFA382;
+    --chart-5: #69CCC0;
     --radius: 0.625rem;
-    --sidebar: oklch(0.987 0.002 197.1);
-    --sidebar-foreground: oklch(0.148 0.004 228.8);
-    --sidebar-primary: oklch(0.6 0.118 184.704);
-    --sidebar-primary-foreground: oklch(0.984 0.014 180.72);
-    --sidebar-accent: oklch(0.963 0.002 197.1);
-    --sidebar-accent-foreground: oklch(0.218 0.008 223.9);
-    --sidebar-border: oklch(0.925 0.005 214.3);
-    --sidebar-ring: oklch(0.723 0.014 214.4);
-}
-
-.dark {
-    --background: oklch(0.148 0.004 228.8);
-    --foreground: oklch(0.987 0.002 197.1);
-    --card: oklch(0.218 0.008 223.9);
-    --card-foreground: oklch(0.987 0.002 197.1);
-    --popover: oklch(0.218 0.008 223.9);
-    --popover-foreground: oklch(0.987 0.002 197.1);
-    --primary: oklch(0.437 0.078 188.216);
-    --primary-foreground: oklch(0.984 0.014 180.72);
-    --secondary: oklch(0.274 0.006 286.033);
-    --secondary-foreground: oklch(0.985 0 0);
-    --muted: oklch(0.275 0.011 216.9);
-    --muted-foreground: oklch(0.723 0.014 214.4);
-    --accent: oklch(0.275 0.011 216.9);
-    --accent-foreground: oklch(0.987 0.002 197.1);
-    --destructive: oklch(0.704 0.191 22.216);
-    --border: oklch(1 0 0 / 10%);
-    --input: oklch(1 0 0 / 15%);
-    --ring: oklch(0.56 0.021 213.5);
-    --chart-1: oklch(0.809 0.105 251.813);
-    --chart-2: oklch(0.623 0.214 259.815);
-    --chart-3: oklch(0.546 0.245 262.881);
-    --chart-4: oklch(0.488 0.243 264.376);
-    --chart-5: oklch(0.424 0.199 265.638);
-    --sidebar: oklch(0.218 0.008 223.9);
-    --sidebar-foreground: oklch(0.987 0.002 197.1);
-    --sidebar-primary: oklch(0.704 0.14 182.503);
-    --sidebar-primary-foreground: oklch(0.277 0.046 192.524);
-    --sidebar-accent: oklch(0.275 0.011 216.9);
-    --sidebar-accent-foreground: oklch(0.987 0.002 197.1);
-    --sidebar-border: oklch(1 0 0 / 10%);
-    --sidebar-ring: oklch(0.56 0.021 213.5);
+    --sidebar: #FFF8F3;
+    --sidebar-foreground: #414042;
+    --sidebar-primary: #F15A22;
+    --sidebar-primary-foreground: #FFFFFF;
+    --sidebar-accent: #FFF2ED;
+    --sidebar-accent-foreground: #325565;
+    --sidebar-border: #DEE4E6;
+    --sidebar-ring: #FFA382;
 }
 
 @layer base {
@@ -122,7 +148,7 @@
     @apply border-border outline-ring/50;
     }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background-surface text-foreground;
     }
   html {
     @apply font-sans;

@@ -160,6 +160,11 @@ export interface LabelFieldDef {
   label: string
   className?: string
   hidden?: never
+  visibleIf?: {
+    field: string
+    operator: "equals" | "notEquals" | "contains" | "greaterThan" | "lessThan"
+    value: any
+  }
 }
 
 export interface ButtonFieldDef {

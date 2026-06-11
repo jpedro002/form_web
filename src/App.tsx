@@ -1,8 +1,71 @@
+import { useState, useEffect } from "react"
 import FormBuilderWorkspace from "./components/Form/FormBuilderWorkspace"
+import { AutoInfracaoForm, mockCnaes, mockGerefis, mockGruposOcorrencia } from "./components/AutoInfracao"
 import { Badge } from "@/components/ui/badge"
-import { Sparkles, Database, FileCode, Cpu } from "lucide-react"
+import { Sparkles, Database, FileCode, Cpu, FileText, ArrowLeft } from "lucide-react"
+import { Button } from "@/components/ui/button"
 
-export default function App() {
+// ─── Mini router baseado em hash ────────────────────────────────────────────
+function useHashRoute() {
+  const [route, setRoute] = useState(window.location.hash || "#/")
+
+  useEffect(() => {
+    const onHashChange = () => setRoute(window.location.hash || "#/")
+    window.addEventListener("hashchange", onHashChange)
+    return () => window.removeEventListener("hashchange", onHashChange)
+  }, [])
+
+  return route
+}
+
+function navigate(path: string) {
+  window.location.hash = path
+}
+
+// ─── Página: Auto de Infração ───────────────────────────────────────────────
+function AutoInfracaoPage() {
+  return (
+    <div className="min-h-screen bg-background">
+      {/* Header */}
+      <header className="border-b bg-gradient-to-r from-primary/5 via-background to-accent/10">
+        <div className="mx-auto max-w-7xl px-6 py-4 flex items-center gap-4">
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={() => navigate("/")}
+            className="gap-2"
+          >
+            <ArrowLeft className="h-4 w-4" />
+            Voltar
+          </Button>
+          <div className="h-6 w-px bg-border" />
+          <div className="flex items-center gap-2">
+            <FileText className="h-5 w-5 text-primary" />
+            <span className="font-semibold text-foreground">
+              Auto de Infração / Notificação
+            </span>
+          </div>
+        </div>
+      </header>
+
+      {/* Form */}
+      <main className="py-8">
+        <AutoInfracaoForm
+          cnaesData={mockCnaes}
+          gerefiData={mockGerefis}
+          gruposOcorrenciaData={mockGruposOcorrencia}
+          onSubmit={(data) => {
+            console.log("📋 Dados submetidos:", data)
+            alert("Formulário submetido com sucesso! Veja o console para os dados.")
+          }}
+        />
+      </main>
+    </div>
+  )
+}
+
+// ─── Página: Home (Form Builder) ────────────────────────────────────────────
+function HomePage() {
   return (
     <div className="min-h-screen bg-background">
       {/* Premium Header */}
@@ -48,6 +111,20 @@ export default function App() {
         </div>
       </header>
 
+      {/* Navigation to AutoInfracao */}
+      <div className="mx-auto max-w-7xl px-6 pt-6">
+        <div className="flex flex-wrap gap-3">
+          <Button
+            variant="outline"
+            onClick={() => navigate("/auto-infracao")}
+            className="gap-2 border-primary/30 hover:bg-primary/5"
+          >
+            <FileText className="h-4 w-4 text-primary" />
+            Auto de Infração / Notificação
+          </Button>
+        </div>
+      </div>
+
       {/* Main Workspace Area */}
       <main className="mx-auto max-w-7xl px-6 py-8">
         <FormBuilderWorkspace />
@@ -66,4 +143,16 @@ export default function App() {
       </footer>
     </div>
   )
+}
+
+// ─── App com Router ─────────────────────────────────────────────────────────
+export default function App() {
+  const route = useHashRoute()
+
+  switch (route) {
+    case "#/auto-infracao":
+      return <AutoInfracaoPage />
+    default:
+      return <HomePage />
+  }
 }
